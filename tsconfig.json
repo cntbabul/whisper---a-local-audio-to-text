@@ -8,6 +8,9 @@
       ],
       "@/assets/*": [
         "./assets/*"
+      ],
+      "whisper.rn/lib/commonjs/utils/*": [
+        "./node_modules/whisper.rn/lib/typescript/utils/*"
       ]
     }
   },
@@ -15,6 +18,7 @@
     "**/*.ts",
     "**/*.tsx",
     ".expo/types/**/*.ts",
-    "expo-env.d.ts"
+    "expo-env.d.ts",
+    "nativewind-env.d.ts"
   ]
 }
