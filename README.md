@@ -1,56 +1,122 @@
-# Welcome to your Expo app 👋
+# 🎙️ Whisper — Local Audio to Text
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A fully **on-device** speech-to-text app built with **Expo** and **[whisper.rn](https://github.com/mybigday/whisper.rn)**. Transcribe audio locally — no cloud, no API keys, complete privacy.
 
-## Get started
+![App Screenshot](screen.png)
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## ✨ Features
 
-2. Start the app
+### 🏠 Transcribe Tab
+- **Real-time live transcription** — stream microphone audio and see words appear instantly
+- **File transcription** — transcribe pre-recorded audio samples
+- **Copy & Clear** — one-tap copy transcript to clipboard or clear it
+- **Model selector** — switch between `large-v3-turbo`, `base`, and `small` models on the fly
+- **Download management** — download, store, and delete models as needed
 
-   ```bash
-   npx expo start
-   ```
+### 🌐 Translate Tab
+- **Voice translation** — record speech and translate it to Indian languages
+- **Text translation** — type text and get instant translations via [MyMemory API](https://mymemory.translated.net/)
+- **8 Indian languages** — Hindi, Tamil, Telugu, Malayalam, Bengali, Marathi, Gujarati, Kannada
+- **Text-to-Speech** — listen to translations using `expo-speech` with native system voices
+- **Source language detection** — auto-detect or manually select the source language
 
-In the output, you'll find options to open the app in a
+### 👤 Profile Tab
+- App settings and preferences
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 🛠️ Tech Stack
 
-## Get a fresh project
+| Layer | Technology |
+|-------|-----------|
+| Framework | [Expo](https://expo.dev) (SDK 57) |
+| Language | TypeScript |
+| Speech-to-Text | [whisper.rn](https://github.com/mybigday/whisper.rn) (on-device, offline) |
+| Translation | [MyMemory API](https://mymemory.translated.net/) (free, 1000 req/day) |
+| Text-to-Speech | [expo-speech](https://docs.expo.dev/versions/v57.0.0/sdk/speech/) |
+| Styling | [NativeWind](https://www.nativewind.dev/) (TailwindCSS for React Native) |
+| Navigation | [Expo Router](https://docs.expo.dev/router/introduction/) (file-based routing) |
+| Audio | [expo-audio](https://docs.expo.dev/versions/v57.0.0/sdk/audio/) |
 
-When you're ready, run:
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 18+
+- Android Studio (for Android builds)
+- Xcode (for iOS builds, macOS only)
+
+### Installation
 
 ```bash
-npm run reset-project
+# Clone the repo
+git clone https://github.com/cntbabul/whisper---a-local-audio-to-text.git
+cd whisper---a-local-audio-to-text
+
+# Install dependencies
+npm install
+
+# Run on Android
+npx expo run:android
+
+# Run on iOS
+npx expo run:ios
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+> **Note:** This app uses native modules (`whisper.rn`, `expo-speech`) and requires a **development build** — it cannot run in Expo Go.
 
-### Other setup steps
+---
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+## 📁 Project Structure
 
-## Learn more
+```
+src/
+├── app/
+│   ├── (tabs)/
+│   │   ├── _layout.tsx       # Tab navigator layout
+│   │   ├── index.tsx         # Transcribe tab (home)
+│   │   ├── translate.tsx     # Translate tab
+│   │   └── profile.tsx       # Profile tab
+│   └── _layout.tsx           # Root layout
+├── hooks/
+│   └── useWhisperModels.ts   # Model download, init & management hook
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 🧠 Whisper Models
 
-## Join the community
+| Model | Size | Multilingual | Best For |
+|-------|------|-------------|----------|
+| `large-v3-turbo` | ~800 MB | ✅ | Highest accuracy |
+| `base` (default) | ~74 MB | ✅ | Good balance of speed & accuracy |
+| `small` | ~150 MB | ✅ | Better accuracy, moderate size |
 
-Join our community of developers creating universal apps.
+Models are downloaded from [Hugging Face](https://huggingface.co/ggerganov/whisper.cpp) on first use and cached locally on the device.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+
+## 🌍 Supported Translation Languages
+
+**Source (input):** Auto Detect, Spanish, French, German, Japanese, Chinese, Italian, Portuguese, Russian, Korean
+
+**Target (output):** English, Hindi (हिंदी), Tamil (தமிழ்), Telugu (తెలుగు), Malayalam (മലയാളം), Bengali (বাংলা), Marathi (मराठी), Gujarati (ગુજરાતી), Kannada (ಕನ್ನಡ)
+
+---
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
+
+---
+
+## 🙏 Acknowledgments
+
+- [whisper.cpp](https://github.com/ggerganov/whisper.cpp) — C/C++ port of OpenAI's Whisper
+- [whisper.rn](https://github.com/mybigday/whisper.rn) — React Native bindings for whisper.cpp
+- [Expo](https://expo.dev) — Universal React Native framework
+- [MyMemory](https://mymemory.translated.net/) — Free translation API
